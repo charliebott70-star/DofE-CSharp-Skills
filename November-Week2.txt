@@ -1,0 +1,78 @@
+﻿// Exercise 1, Tryparse and Type Conversion
+
+// Exercise 1, TryParse input validation
+
+Console.Write("Enter a price: ");
+string input = Console.ReadLine();
+
+if (decimal.TryParse(input, out decimal cost))
+{
+    Console.WriteLine($"Valid price entered: £{cost:F2}");
+}
+else
+{
+    Console.WriteLine("Invalid input! Please enter numbers only.");
+}
+
+/* Here I tested typing "abc" instead of a number.
+   Unlike Convert.ToDecimal(), TryParse returns false without crashing
+   and runs the else block instead. */
+
+
+
+
+// Exercise 2, Week 1 improvements 
+
+Console.WriteLine("Input the price of the item");
+string? price = Console.ReadLine();
+
+Console.WriteLine("Input the quantity of the item");
+string? quantity = Console.ReadLine();
+
+// decimal.TryParse and int.TryParse to check if the input is a valid number
+if (decimal.TryParse(price, out decimal newPrice) && int.TryParse(quantity, out int newQuantity))
+{
+    decimal total = newPrice * newQuantity;
+    // Using $ string instead of + and :F2 for 2 decimal places
+    Console.WriteLine($"Total cost: £{total:F2}");
+}
+else
+{
+    Console.WriteLine("Error: Please enter valid numbers for price and quantity.");
+}
+
+
+
+// Exercise 3, Tip splitter with validation and string interpolation
+
+Console.Write("Enter the bill total (£): ");
+string billInput = Console.ReadLine();
+
+Console.Write("Enter the number of people: ");
+string peopleInput = Console.ReadLine();
+
+Console.Write("Enter the tip percentage (e.g. 10 or 15): ");
+string? tipInput = Console.ReadLine();
+
+bool validBill = decimal.TryParse(billInput, out decimal billTotal);
+bool validPeople = int.TryParse(peopleInput, out int peopleCount);
+bool validTip = decimal.TryParse(tipInput, out decimal tipPercent);
+
+if (validBill && validPeople && validTip && billTotal >= 0 && peopleCount > 0 && tipPercent >= 0)
+{
+    decimal tipAmount = billTotal * (tipPercent / 100m);
+    decimal grandTotal = billTotal + tipAmount;
+    decimal perPerson = grandTotal / peopleCount;
+
+    Console.WriteLine($"Subtotal: £{billTotal:F2}");
+    Console.WriteLine($"Tip ({tipPercent}%): £{tipAmount:F2}");
+    Console.WriteLine($"Grand Total: £{grandTotal:F2}");
+    Console.WriteLine($"Per Person: £{perPerson:F2}");
+}
+else
+{
+    Console.WriteLine("Invalid input! Please enter valid numbers and at least 1 person.");
+}
+
+/* int wrongPeople = peopleInput;
+   Here I tried assigning a string straight into an int variable without int.TryParse. */
